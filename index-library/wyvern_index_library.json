@@ -1286,29 +1286,6 @@
     ]
   },
   {
-    "name": "Modified Photochemical Reflectance Index 1 (PRIm1)",
-    "description": "PRI variant using 512 nm as the reference band to reduce canopy structure effects on xanthophyll cycle detection.",
-    "categories": ["vegetation"],
-    "keywords": ["xanthophyll cycle", "stress", "photosynthetic efficiency", "narrowband"],
-    "equation": "(R512 - R531) / (R512 + R531)",
-    "latex_equation": "\\frac{R_{512}-R_{531}}{R_{512}+R_{531}}",
-    "band_mappings": {
-      "Standard VNIR": {
-        "R512": { "band_index": 2, "cwl_nm": 510, "fwhm_nm": 20.4, "approximate_match": false },
-        "R531": { "band_index": 4, "cwl_nm": 535, "fwhm_nm": 21.4, "approximate_match": false }
-      },
-      "Extended VNIR": {
-        "R512": { "band_index": 6, "cwl_nm": 510, "fwhm_nm": 17.9, "approximate_match": false },
-        "R531": { "band_index": 8, "cwl_nm": 535, "fwhm_nm": 18.7, "approximate_match": false }
-      }
-    },
-    "compatible_satellites": ["Standard VNIR", "Extended VNIR"],
-    "approximate_match": false,
-    "citations": [
-      { "paper": "Assessing structural effects on PRI for stress detection in conifer forests", "authors": "Hernandez-Clemente R. et al. (2011)", "doi": "10.1016/j.rse.2011.04.036", "link": null }
-    ]
-  },
-  {
     "name": "Red-Edge Vegetation Stress Index (RVSI)",
     "description": "Measures red-edge shape by comparing its midpoint to the average of its ends. Sensitive to vegetation stress.",
     "categories": ["vegetation"],
@@ -1389,7 +1366,7 @@
   },
   {
     "name": "Maximum Chlorophyll Index (MCI)",
-    "description": "Height of the 709 nm reflectance peak above a baseline, used to detect intense algal blooms. Designed for top-of-atmosphere radiance, so use L1B data.",
+    "description": "Height of the 709 nm reflectance peak above a baseline, used to detect intense algal blooms. Designed for L1B radiance, where oxygen absorption near 760 nm can bias the baseline.",
     "categories": ["water"],
     "keywords": ["chlorophyll a", "algal bloom", "baseline", "narrowband"],
     "equation": "R709 - R681 - (R753 - R681) * (709 - 681) / (753 - 681)",
@@ -1992,26 +1969,6 @@
     "citations": [
       { "paper": "Application of the BNDVI index as proxy for burn severity assessment", "authors": "Esposito G., Famiani D. (2025)", "doi": "10.1007/s12145-025-01997-5", "link": null },
       { "paper": "New Vegetation Index and Its Application in Estimating Leaf Area Index of Rice", "authors": "Wang F. et al. (2007)", "doi": "10.1016/S1672-6308(07)60027-4", "link": null }
-    ]
-  },
-  {
-    "name": "Char Index",
-    "description": "Highlights charred surfaces using visible brightness and colour differences. The weighting was designed for 0-255 camera values.",
-    "categories": ["fire"],
-    "keywords": ["char", "burn severity", "post-fire", "brightness"],
-    "equation": "(Blue + Green + Red) + 15 * max(abs(Blue - Green), abs(Blue - Red), abs(Red - Green))",
-    "latex_equation": "(\\mathrm{B}+\\mathrm{G}+\\mathrm{R})+15\\,\\max(|\\mathrm{B}-\\mathrm{G}|,|\\mathrm{B}-\\mathrm{R}|,|\\mathrm{R}-\\mathrm{G}|)",
-    "band_mappings": {
-      "Extended VNIR": {
-        "Blue": { "band_index": 3, "cwl_nm": 480, "fwhm_nm": 16.8, "approximate_match": false },
-        "Green": { "band_index": 9, "cwl_nm": 550, "fwhm_nm": 19.3, "approximate_match": false },
-        "Red": { "band_index": 16, "cwl_nm": 660, "fwhm_nm": 23.1, "approximate_match": false }
-      }
-    },
-    "compatible_satellites": ["Extended VNIR"],
-    "approximate_match": false,
-    "citations": [
-      { "paper": "Calibrating Satellite-Based Indices of Burn Severity from UAV-Derived Metrics of a Burned Boreal Forest in NWT, Canada", "authors": "Fraser R.H. et al. (2017)", "doi": "10.3390/rs9030279", "link": null }
     ]
   }
 ]

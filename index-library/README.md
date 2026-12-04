@@ -120,6 +120,38 @@ scientific papers attached to them.
                 "required": ["start_nm", "end_nm", "method"]
             }
         },
+        "parameters": {
+            "description": "Optional. Named constants in the equation whose value comes from the paper or has to be chosen, such as SAVI's soil factor L. Each name is used as a variable in the equation, so the value can be changed without rewriting it.",
+            "type": "object",
+            "propertyNames": {
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+            },
+            "additionalProperties": {
+                "type": "object",
+                "properties": {
+                    "symbol": {
+                        "description": "LaTeX symbol shown on the card, e.g. \\gamma. Defaults to the parameter name",
+                        "type": "string"
+                    },
+                    "value": {
+                        "description": "Value to use by default",
+                        "type": "number"
+                    },
+                    "range": {
+                        "description": "Optional. Range of values the paper gives or tests, as [min, max]",
+                        "type": "array",
+                        "items": {"type": "number"},
+                        "minItems": 2,
+                        "maxItems": 2
+                    },
+                    "description": {
+                        "description": "What the parameter does and where its value comes from",
+                        "type": "string"
+                    }
+                },
+                "required": ["value", "description"]
+            }
+        },
         "band_mappings": {
             "description": "Band mapping objects for each compatible satellite",
             "type": "object",

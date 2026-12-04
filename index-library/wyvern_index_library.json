@@ -98,11 +98,14 @@
   },
   {
     "name": "Atmospherically Resistant Vegetation Index (ARVI)",
-    "description": "Vegetation index resistant to atmospheric aerosols by incorporating a blue correction term. See literature for y definition",
+    "description": "Vegetation index resistant to atmospheric aerosols, using the blue band to correct the red. Designed for data corrected for molecular scattering and ozone, but not aerosols.",
     "categories": ["vegetation"],
-    "keywords": ["aerosol resistance","canopy"],
-    "equation": "(NIR - Red - y(Red - Blue)) / (NIR + Red - y(Red + Blue))",
-    "latex_equation": "\\frac{\\mathrm{NIR} - \\mathrm{Red} - y(\\mathrm{Red}-\\mathrm{Blue})}{\\mathrm{NIR} + \\mathrm{Red} - y(\\mathrm{Red}+\\mathrm{Blue})}",
+    "keywords": ["aerosol resistance", "canopy"],
+    "equation": "(NIR - (Red - gamma * (Blue - Red))) / (NIR + (Red - gamma * (Blue - Red)))",
+    "latex_equation": "\\frac{\\mathrm{NIR}-(\\mathrm{Red}-\\gamma(\\mathrm{Blue}-\\mathrm{Red}))}{\\mathrm{NIR}+(\\mathrm{Red}-\\gamma(\\mathrm{Blue}-\\mathrm{Red}))}",
+    "parameters": {
+      "gamma": { "symbol": "\\gamma", "value": 1, "range": [0.5, 1.7], "description": "Weight on the blue-red difference, which depends on aerosol type. The paper recommends 1 for general use; the optimum is about 0.9 for continental aerosol, 1.7 for maritime aerosol, and 0.5 over soils." }
+    },
     "band_mappings": {
       "Extended VNIR": {
         "Blue": { "band_index": 3, "cwl_nm": 480, "fwhm_nm": 16.8, "approximate_match": false },
@@ -118,11 +121,14 @@
   },
   {
     "name": "Soil Adjusted Vegetation Index (SAVI)",
-    "description": "Minimizes soil brightness impact in sparse canopies via soil factor L. See literature for range of L values, typically set at 0.5.",
+    "description": "Minimizes soil brightness impact in sparse canopies via soil factor L. Requires reflectance scaled 0-1.",
     "categories": ["vegetation"],
     "keywords": ["soil", "sparse vegetation"],
     "equation": "((1 + L) * (NIR - Red)) / (NIR + Red + L)",
     "latex_equation": "(1 + L)\\,\\frac{\\mathrm{NIR}-\\mathrm{Red}}{\\mathrm{NIR}+\\mathrm{Red}+L}",
+    "parameters": {
+      "L": { "value": 0.5, "range": [0.25, 1], "description": "Soil adjustment factor. The paper uses 0.5 for intermediate vegetation density, 1 for very low density and 0.25 for high density." }
+    },
     "band_mappings": {
       "Standard VNIR": {
         "Red": { "band_index": 13, "cwl_nm": 669, "fwhm_nm": 26.8, "approximate_match": false },
@@ -133,7 +139,7 @@
         "NIR": { "band_index": 27, "cwl_nm": 800, "fwhm_nm": 28.0, "approximate_match": false }
       }
     },
-    "compatible_satellites": ["Standard VNIR","Extended VNIR"],
+    "compatible_satellites": ["Standard VNIR", "Extended VNIR"],
     "approximate_match": false,
     "citations": [
       { "paper": "A soil-adjusted vegetation index (SAVI)", "authors": "Huete A.R. (1988)", "doi": "10.1016/0034-4257(88)90106-X", "link": "https://www.indexdatabase.de/db/i-single.php?id=87" }
@@ -141,11 +147,14 @@
   },
   {
     "name": "Optimized Soil Adjusted Vegetation Index (OSAVI)",
-    "description": "Vegetation index with reduced soil influence. See literature for range of Y values, typically set at 0.16.",
+    "description": "Vegetation index with reduced soil influence, using a fixed soil factor X. Unlike SAVI it has no (1 + X) scaling factor. Requires reflectance scaled 0-1.",
     "categories": ["vegetation"],
     "keywords": ["soil", "semi-arid"],
-    "equation": "((1 + Y) * (NIR - Red)) / (NIR + Red + Y)",
-    "latex_equation": "(1 + Y)\\,\\frac{\\mathrm{NIR}-\\mathrm{Red}}{\\mathrm{NIR}+\\mathrm{Red}+Y}",
+    "equation": "(NIR - Red) / (NIR + Red + X)",
+    "latex_equation": "\\frac{\\mathrm{NIR}-\\mathrm{Red}}{\\mathrm{NIR}+\\mathrm{Red}+X}",
+    "parameters": {
+      "X": { "value": 0.16, "range": [0.1, 0.2], "description": "Soil adjustment factor, optimised in the paper over 26 soils. Values from 0.1 to 0.2 performed best." }
+    },
     "band_mappings": {
       "Standard VNIR": {
         "Red": { "band_index": 13, "cwl_nm": 669, "fwhm_nm": 26.8, "approximate_match": false },
@@ -156,7 +165,7 @@
         "NIR": { "band_index": 27, "cwl_nm": 800, "fwhm_nm": 28.0, "approximate_match": false }
       }
     },
-    "compatible_satellites": ["Standard VNIR","Extended VNIR"],
+    "compatible_satellites": ["Standard VNIR", "Extended VNIR"],
     "approximate_match": false,
     "citations": [
       { "paper": "Optimization of soil-adjusted vegetation indices", "authors": "Rondeaux G. et al. (1996)", "doi": "10.1016/0034-4257(95)00186-7", "link": "https://www.indexdatabase.de/db/i-single.php?id=63" }
@@ -1134,11 +1143,14 @@
   },
   {
     "name": "Green Atmospherically Resistant Vegetation Index (GARI)",
-    "description": "Green-band vegetation index with a blue correction term to reduce atmospheric effects. The 1.7 coefficient may need tuning.",
+    "description": "Green-band vegetation index with a blue correction term to reduce atmospheric effects. The weight γ may need tuning.",
     "categories": ["vegetation"],
     "keywords": ["greenness", "chlorophyll", "atmospheric resistance", "broadband"],
-    "equation": "(NIR - (Green - 1.7 * (Blue - Red))) / (NIR + (Green - 1.7 * (Blue - Red)))",
-    "latex_equation": "\\frac{\\mathrm{NIR}-(\\mathrm{Green}-1.7(\\mathrm{Blue}-\\mathrm{Red}))}{\\mathrm{NIR}+(\\mathrm{Green}-1.7(\\mathrm{Blue}-\\mathrm{Red}))}",
+    "equation": "(NIR - (Green - gamma * (Blue - Red))) / (NIR + (Green - gamma * (Blue - Red)))",
+    "latex_equation": "\\frac{\\mathrm{NIR}-(\\mathrm{Green}-\\gamma(\\mathrm{Blue}-\\mathrm{Red}))}{\\mathrm{NIR}+(\\mathrm{Green}-\\gamma(\\mathrm{Blue}-\\mathrm{Red}))}",
+    "parameters": {
+      "gamma": { "symbol": "\\gamma", "value": 1.7, "range": [1.6, 1.7], "description": "Weight on the blue-red difference. The paper sets it empirically, with optimised values of 1.6 to 1.7; 1.7 is what published implementations use." }
+    },
     "band_mappings": {
       "Extended VNIR": {
         "NIR": { "band_index": 27, "cwl_nm": 800, "fwhm_nm": 28.0, "approximate_match": false },
@@ -1668,8 +1680,11 @@
     "description": "Relative water depth from the log ratio of blue to green reflectance. Requires calibration against known depths, and is unreliable in turbid water.",
     "categories": ["water"],
     "keywords": ["bathymetry", "water depth", "shallow water", "log ratio"],
-    "equation": "ln(1000 * Blue) / ln(1000 * Green)",
-    "latex_equation": "\\frac{\\ln(1000\\,\\mathrm{Blue})}{\\ln(1000\\,\\mathrm{Green})}",
+    "equation": "ln(n * Blue) / ln(n * Green)",
+    "latex_equation": "\\frac{\\ln(n\\,\\mathrm{Blue})}{\\ln(n\\,\\mathrm{Green})}",
+    "parameters": {
+      "n": { "value": 1000, "range": [500, 1500], "description": "Fixed scaling constant. The paper gives no value, and shows depth is insensitive to n from 500 to 1500." }
+    },
     "band_mappings": {
       "Extended VNIR": {
         "Blue": { "band_index": 3, "cwl_nm": 480, "fwhm_nm": 16.8, "approximate_match": false },

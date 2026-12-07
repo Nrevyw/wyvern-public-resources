@@ -334,6 +334,9 @@
     "aliases": [
       { "name": "Chlorophyll Index Red Edge (CIred edge, R780/R700 - 1)", "citations": [
         { "paper": "Three-band model for noninvasive estimation of chlorophyll, carotenoids, and anthocyanin contents in higher plant leaves", "authors": "Gitelson A.A. et al. (2006)", "doi": "10.1029/2006GL026457", "link": null }
+      ] },
+      { "name": "Chlorophyll Index Red-edge (CIre)", "citations": [
+        { "paper": "Relationships between leaf chlorophyll content and spectral reflectance and algorithms for non-destructive chlorophyll assessment in higher plant leaves", "authors": "Gitelson A.A., Gritz Y., Merzlyak M.N. (2003)", "doi": "10.1078/0176-1617-00887", "link": null }
       ] }
     ]
   },
@@ -362,11 +365,70 @@
     ],
     "aliases": [
       { "name": "Normalized Difference Vegetation Index Red-edge 1 (NDVIre1)", "citations": [
-        { "paper": "SENTINEL-2A red-edge spectral indices suitability for discriminating burn severity", "authors": "Fernandez-Manso A. et al. (2016)", "doi": "10.1016/j.jag.2016.03.005", "link": null }
-      ] },
-      { "name": "Normalized Difference Vegetation Index Red-edge 1 narrow (NDVIre1n)", "citations": [
-        { "paper": "SENTINEL-2A red-edge spectral indices suitability for discriminating burn severity", "authors": "Fernandez-Manso A. et al. (2016)", "doi": "10.1016/j.jag.2016.03.005", "link": null }
+        { "paper": "Spectral reflectance changes associated with autumn senescence of Aesculus hippocastanum L. and Acer platanoides L. leaves. Spectral features and relation to chlorophyll estimation", "authors": "Gitelson A.A., Merzlyak M.N. (1994)", "doi": "10.1016/s0176-1617(11)81633-0", "link": null }
       ] }
+    ]
+  },
+  {
+    "name": "Normalized Difference Vegetation Index Red Edge 1 Narrow (NDVIre1n)",
+    "description": "NDRE computed with the narrow near-infrared band at 865 nm instead of the broad one. Proposed by Fernandez-Manso et al. for burn severity. Kept separate from NDRE because the narrow band is outside Standard VNIR.",
+    "categories": ["vegetation", "fire"],
+    "keywords": ["red edge", "chlorophyll", "burn severity"],
+    "equation": "(R865 - RE1) / (R865 + RE1)",
+    "latex_equation": "\\frac{R_{865}-\\mathrm{RE1}}{R_{865}+\\mathrm{RE1}}",
+    "band_mappings": {
+      "Extended VNIR": {
+        "R865": { "band_index": 31, "cwl_nm": 870, "fwhm_nm": 30.5, "approximate_match": true },
+        "RE1": { "band_index": 21, "cwl_nm": 712, "fwhm_nm": 24.9, "approximate_match": false }
+      }
+    },
+    "compatible_satellites": ["Extended VNIR"],
+    "approximate_match": true,
+    "citations": [
+      { "paper": "SENTINEL-2A red-edge spectral indices suitability for discriminating burn severity", "authors": "Fernandez-Manso A., Fernandez-Manso O., Quintano C. (2016)", "doi": "10.1016/j.jag.2016.03.005", "link": null }
+    ]
+  },
+  {
+    "name": "Modified Simple Ratio Red Edge (MSRre)",
+    "description": "Chen's modified simple ratio applied to the red edge. The square root in the denominator makes it a different function from NDRE, not a rescaling of it, so the two are separate entries.",
+    "categories": ["vegetation"],
+    "keywords": ["red edge", "chlorophyll", "burn severity", "simple ratio"],
+    "equation": "((NIR / RE1) - 1) / sqrt((NIR / RE1) + 1)",
+    "latex_equation": "\\frac{\\frac{\\mathrm{NIR}}{\\mathrm{RE1}}-1}{\\sqrt{\\frac{\\mathrm{NIR}}{\\mathrm{RE1}}+1}}",
+    "band_mappings": {
+      "Standard VNIR": {
+        "NIR": { "band_index": 23, "cwl_nm": 799, "fwhm_nm": 32.0, "approximate_match": false },
+        "RE1": { "band_index": 17, "cwl_nm": 711, "fwhm_nm": 28.4, "approximate_match": false }
+      },
+      "Extended VNIR": {
+        "NIR": { "band_index": 27, "cwl_nm": 800, "fwhm_nm": 28.0, "approximate_match": false },
+        "RE1": { "band_index": 21, "cwl_nm": 712, "fwhm_nm": 24.9, "approximate_match": false }
+      }
+    },
+    "compatible_satellites": ["Standard VNIR", "Extended VNIR"],
+    "approximate_match": false,
+    "citations": [
+      { "paper": "Evaluation of vegetation indices and a modified simple ratio for boreal applications", "authors": "Chen J.M. (1996)", "doi": "10.1080/07038992.1996.10855178", "link": null },
+      { "paper": "SENTINEL-2A red-edge spectral indices suitability for discriminating burn severity", "authors": "Fernandez-Manso A., Fernandez-Manso O., Quintano C. (2016)", "doi": "10.1016/j.jag.2016.03.005", "link": null }
+    ]
+  },
+  {
+    "name": "Modified Simple Ratio Red Edge Narrow (MSRren)",
+    "description": "MSRre using the narrow near-infrared band at 865 nm in place of the broad one. Proposed by Fernandez-Manso et al., where it gave the highest Cox and Snell pseudo-R2 of any index tested for burn severity.",
+    "categories": ["vegetation", "fire"],
+    "keywords": ["red edge", "chlorophyll", "burn severity", "simple ratio"],
+    "equation": "((R865 / RE1) - 1) / sqrt((R865 / RE1) + 1)",
+    "latex_equation": "\\frac{\\frac{R_{865}}{\\mathrm{RE1}}-1}{\\sqrt{\\frac{R_{865}}{\\mathrm{RE1}}+1}}",
+    "band_mappings": {
+      "Extended VNIR": {
+        "R865": { "band_index": 31, "cwl_nm": 870, "fwhm_nm": 30.5, "approximate_match": true },
+        "RE1": { "band_index": 21, "cwl_nm": 712, "fwhm_nm": 24.9, "approximate_match": false }
+      }
+    },
+    "compatible_satellites": ["Extended VNIR"],
+    "approximate_match": true,
+    "citations": [
+      { "paper": "SENTINEL-2A red-edge spectral indices suitability for discriminating burn severity", "authors": "Fernandez-Manso A., Fernandez-Manso O., Quintano C. (2016)", "doi": "10.1016/j.jag.2016.03.005", "link": null }
     ]
   },
   {
@@ -461,7 +523,7 @@
     "compatible_satellites": ["Standard VNIR","Extended VNIR"],
     "approximate_match": false,
     "citations": [
-      { "paper": "Red-edge indices and chlorophyll content", "authors": "Gitelson A.; Merzlyak M.N. (1994)", "doi": "0.1016/1011-1344(93)06963-4", "link": null },
+      { "paper": "Quantitative estimation of chlorophyll-a using reflectance spectra: experiments with autumn chestnut and maple leaves", "authors": "Gitelson A.A., Merzlyak M.N. (1994)", "doi": "10.1016/1011-1344(93)06963-4", "link": null },
       { "paper": "Index Database", "authors": null, "doi": null, "link": "https://www.indexdatabase.de/db/r-single.php?id=649" }
     ]
   },
@@ -614,7 +676,7 @@
     "compatible_satellites": ["Standard VNIR","Extended VNIR"],
     "approximate_match": false,
     "citations": [
-      { "paper": "Integrated narrow-band vegetation indices for prediction of crop chlorophyll content for application to precision agriculture", "authors": "Haboudane D. et al. (2002)", "doi": "doi.org/10.1016/S0034-4257(02)00018-4", "link": null },
+      { "paper": "Integrated narrow-band vegetation indices for prediction of crop chlorophyll content for application to precision agriculture", "authors": "Haboudane D. et al. (2002)", "doi": "10.1016/S0034-4257(02)00018-4", "link": null },
       { "paper": "Index Database", "authors": null, "doi": null, "link": "https://www.indexdatabase.de/db/i-single.php?id=96" },
       { "paper": "ENVI Narrowband Greenness Indices", "authors": null, "doi": null, "link": "https://www.nv5geospatialsoftware.com/docs/NarrowbandGreenness.html#Transfor" }
     ]

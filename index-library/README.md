@@ -22,7 +22,7 @@ and search these indices.
 ## How to Contribute
 We welcome all contributions from the community! Feel free to create a PR, adding your indices to the
 `wyvern_index_library.json`.  Be sure to include additional information:
-- Relevant bands. Please use [our product guide](https://guide.wyvern.space/data-product-guide/product-specifications/spectral-bands)
+- Relevant bands, within 10nm of a Dragonette band. Please use [our product guide](https://guide.wyvern.space/data-product-guide/product-specifications/spectral-bands)
 for more information on our bands.
 - Relevant papers and resources to include with the index. We will only include indices that have relevant
 scientific papers attached to them.
@@ -50,7 +50,7 @@ scientific papers attached to them.
                     "type": "number"
                 },
                 "approximate_match": {
-                    "description": "If true, it only matches the required band in the equation approximately (i.e. over 5nm away from band).",
+                    "description": "If true, it only matches the required band in the equation approximately (i.e. over 5nm away from band). Bands more than 10nm away are not mapped.",
                     "type": "boolean"
                 }
             }
@@ -94,6 +94,64 @@ scientific papers attached to them.
             "description": "LaTEX/KaTEX compatible equation for rich rendering",
             "type": "string"
         },
+        "band_ranges": {
+            "description": "Optional. Named wavelength ranges for indices defined on reflectance integrated over a range rather than on single bands. Each name is used as a variable in the equation. The bands inside each range are listed in band_mappings.",
+            "type": "object",
+            "propertyNames": {
+                "pattern": ".*"
+            },
+            "additionalProperties": {
+                "type": "object",
+                "properties": {
+                    "start_nm": {
+                        "description": "Start of the range in nanometres",
+                        "type": "number"
+                    },
+                    "end_nm": {
+                        "description": "End of the range in nanometres",
+                        "type": "number"
+                    },
+                    "method": {
+                        "description": "How to integrate reflectance over the range. 'trapezoid' is the trapezoidal rule over the band centres inside the range.",
+                        "type": "string",
+                        "enum": ["trapezoid"]
+                    }
+                },
+                "required": ["start_nm", "end_nm", "method"]
+            }
+        },
+        "parameters": {
+            "description": "Optional. Named constants in the equation whose value comes from the paper or has to be chosen, such as SAVI's soil factor L. Each name is used as a variable in the equation, so the value can be changed without rewriting it.",
+            "type": "object",
+            "propertyNames": {
+                "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+            },
+            "additionalProperties": {
+                "type": "object",
+                "properties": {
+                    "symbol": {
+                        "description": "LaTeX symbol shown on the card, e.g. \\gamma. Defaults to the parameter name",
+                        "type": "string"
+                    },
+                    "value": {
+                        "description": "Value to use by default",
+                        "type": "number"
+                    },
+                    "range": {
+                        "description": "Optional. Range of values the paper gives or tests, as [min, max]",
+                        "type": "array",
+                        "items": {"type": "number"},
+                        "minItems": 2,
+                        "maxItems": 2
+                    },
+                    "description": {
+                        "description": "What the parameter does and where its value comes from",
+                        "type": "string"
+                    }
+                },
+                "required": ["value", "description"]
+            }
+        },
         "band_mappings": {
             "description": "Band mapping objects for each compatible satellite",
             "type": "object",
@@ -130,7 +188,7 @@ scientific papers attached to them.
             "uniqueItems": true
         },
         "approximate_match": {
-            "description": "Boolean, True if one or more bands in the index are off by over 5nm",
+            "description": "Boolean, True if one or more bands in the index are off by over 5nm (up to 10nm)",
             "type": "boolean"
         },
         "citations": {
@@ -156,6 +214,24 @@ scientific papers attached to them.
                         "type": ["string", "null"]
                     }
                 }
+            }
+        },
+        "aliases": {
+            "description": "Optional. Other names for this index: the same formula, a rescaled form of it (e.g. a normalized difference of the same ratio), or the same formula on bands a few nanometres apart. Each alias carries its own citations.",
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "description": "Name of the alias",
+                        "type": "string"
+                    },
+                    "citations": {
+                        "description": "Citations for the alias, in the same format as the index citations",
+                        "type": "array"
+                    }
+                },
+                "required": ["name", "citations"]
             }
         }
     },

@@ -20,14 +20,52 @@
     "approximate_match": false,
     "citations": [
       { "paper": "Monitoring vegetation systems in the Great Plains with ERTS", "authors": "Rouse J.W. et al. (1973)", "doi": null, "link": "https://www.indexdatabase.de/db/i-single.php?id=58" }
-    ],
-    "aliases": [
-      { "name": "Plastic Index (PI)", "citations": [
-        { "paper": "Investigating Detection of Floating Plastic Litter from Space Using Sentinel-2 Imagery", "authors": "Themistocleous K. et al. (2020)", "doi": "10.3390/rs12162648", "link": null }
-      ] },
-      { "name": "Normalized Differential Salinity Index (NDSI)", "citations": [
-        { "paper": "Assessment of hydrosaline land degradation by using a simple approach of remote sensing indicators", "authors": "Khan N.M. et al. (2005)", "doi": "10.1016/j.agwat.2004.09.038", "link": null }
-      ] }
+    ]
+  },
+  {
+    "name": "Normalized Difference Salinity Index (NDSI, Khan et al. 2005)",
+    "description": "Soil salinity indicator contrasting red against near-infrared. Numerically the negation of NDVI, so the two entries are deliberately separate rather than duplicates. Not the same index as the shortwave infrared NDSI, which Dragonette cannot measure.",
+    "categories": ["soil", "geology"],
+    "keywords": ["salinity", "salt-affected soil", "broadband"],
+    "equation": "(Red - NIR) / (Red + NIR)",
+    "latex_equation": "\\frac{\\mathrm{Red}-\\mathrm{NIR}}{\\mathrm{Red}+\\mathrm{NIR}}",
+    "band_mappings": {
+      "Standard VNIR": {
+        "Red": { "band_index": 12, "cwl_nm": 660, "fwhm_nm": 26.4, "approximate_match": false },
+        "NIR": { "band_index": 23, "cwl_nm": 799, "fwhm_nm": 32.0, "approximate_match": false }
+      },
+      "Extended VNIR": {
+        "Red": { "band_index": 16, "cwl_nm": 660, "fwhm_nm": 23.1, "approximate_match": false },
+        "NIR": { "band_index": 27, "cwl_nm": 800, "fwhm_nm": 28.0, "approximate_match": false }
+      }
+    },
+    "compatible_satellites": ["Standard VNIR", "Extended VNIR"],
+    "approximate_match": false,
+    "citations": [
+      { "paper": "Assessment of hydrosaline land degradation by using a simple approach of remote sensing indicators", "authors": "Khan N.M. et al. (2005)", "doi": "10.1016/j.agwat.2004.09.038", "link": null }
+    ]
+  },
+  {
+    "name": "Plastic Index (PI)",
+    "description": "Fraction of near-infrared in the combined near-infrared and red signal, used to flag floating plastic litter on water. Shares its ordering with NDVI but not its values: NDVI = 2 * PI - 1, so PI runs 0 to 1 where NDVI runs -1 to 1.",
+    "categories": ["water"],
+    "keywords": ["plastic", "marine litter", "floating debris", "broadband"],
+    "equation": "NIR / (NIR + Red)",
+    "latex_equation": "\\frac{\\mathrm{NIR}}{\\mathrm{NIR}+\\mathrm{Red}}",
+    "band_mappings": {
+      "Standard VNIR": {
+        "NIR": { "band_index": 23, "cwl_nm": 799, "fwhm_nm": 32.0, "approximate_match": false },
+        "Red": { "band_index": 12, "cwl_nm": 660, "fwhm_nm": 26.4, "approximate_match": false }
+      },
+      "Extended VNIR": {
+        "NIR": { "band_index": 27, "cwl_nm": 800, "fwhm_nm": 28.0, "approximate_match": false },
+        "Red": { "band_index": 16, "cwl_nm": 660, "fwhm_nm": 23.1, "approximate_match": false }
+      }
+    },
+    "compatible_satellites": ["Standard VNIR", "Extended VNIR"],
+    "approximate_match": false,
+    "citations": [
+      { "paper": "Investigating Detection of Floating Plastic Litter from Space Using Sentinel-2 Imagery", "authors": "Themistocleous K. et al. (2020)", "doi": "10.3390/rs12162648", "link": null }
     ]
   },
   {
@@ -296,9 +334,6 @@
     "aliases": [
       { "name": "Chlorophyll Index Red Edge (CIred edge, R780/R700 - 1)", "citations": [
         { "paper": "Three-band model for noninvasive estimation of chlorophyll, carotenoids, and anthocyanin contents in higher plant leaves", "authors": "Gitelson A.A. et al. (2006)", "doi": "10.1029/2006GL026457", "link": null }
-      ] },
-      { "name": "Chlorophyll Index Red-edge (CIre)", "citations": [
-        { "paper": "SENTINEL-2A red-edge spectral indices suitability for discriminating burn severity", "authors": "Fernandez-Manso A. et al. (2016)", "doi": "10.1016/j.jag.2016.03.005", "link": null }
       ] }
     ]
   },
@@ -330,12 +365,6 @@
         { "paper": "SENTINEL-2A red-edge spectral indices suitability for discriminating burn severity", "authors": "Fernandez-Manso A. et al. (2016)", "doi": "10.1016/j.jag.2016.03.005", "link": null }
       ] },
       { "name": "Normalized Difference Vegetation Index Red-edge 1 narrow (NDVIre1n)", "citations": [
-        { "paper": "SENTINEL-2A red-edge spectral indices suitability for discriminating burn severity", "authors": "Fernandez-Manso A. et al. (2016)", "doi": "10.1016/j.jag.2016.03.005", "link": null }
-      ] },
-      { "name": "Modified Simple Ratio Red-edge (MSRre)", "citations": [
-        { "paper": "SENTINEL-2A red-edge spectral indices suitability for discriminating burn severity", "authors": "Fernandez-Manso A. et al. (2016)", "doi": "10.1016/j.jag.2016.03.005", "link": null }
-      ] },
-      { "name": "Modified Simple Ratio Red-edge narrow (MSRren)", "citations": [
         { "paper": "SENTINEL-2A red-edge spectral indices suitability for discriminating burn severity", "authors": "Fernandez-Manso A. et al. (2016)", "doi": "10.1016/j.jag.2016.03.005", "link": null }
       ] }
     ]
@@ -458,11 +487,29 @@
     "citations": [
       { "paper": "Relationships Between Leaf Pigment Content and Spectral Reflectance Across a Wide Range of Species, Leaf Structures and Developmental Stages", "authors": "Sims D.A.; Gamon J. (2002)", "doi": "10.1016/S0034-4257(02)00010-X", "link": null },
       { "paper": "Index Database", "authors": null, "doi": null, "link": "https://www.indexdatabase.de/db/i-single.php?id=171" }
-    ],
-    "aliases": [
-      { "name": "Gitelson and Merzlyak Red Edge Simple Ratio (SR750/700)", "citations": [
-        { "paper": "Remote estimation of chlorophyll content in higher plant leaves", "authors": "Gitelson A.A., Merzlyak M.N. (1997)", "doi": "10.1080/014311697217558", "link": null }
-      ] }
+    ]
+  },
+  {
+    "name": "Gitelson and Merzlyak Red Edge Simple Ratio (SR750/700)",
+    "description": "Red edge simple ratio for chlorophyll content. A ratio rather than a normalized difference, so it is related to ND705 by ND = (SR - 1) / (SR + 1) and takes different values.",
+    "categories": ["vegetation"],
+    "keywords": ["chlorophyll", "red edge", "simple ratio", "narrowband"],
+    "equation": "R750 / R700",
+    "latex_equation": "\\frac{R_{750}}{R_{700}}",
+    "band_mappings": {
+      "Standard VNIR": {
+        "R750": { "band_index": 20, "cwl_nm": 750, "fwhm_nm": 30.0, "approximate_match": false },
+        "R700": { "band_index": 16, "cwl_nm": 699, "fwhm_nm": 28.0, "approximate_match": false }
+      },
+      "Extended VNIR": {
+        "R750": { "band_index": 24, "cwl_nm": 750, "fwhm_nm": 26.3, "approximate_match": false },
+        "R700": { "band_index": 20, "cwl_nm": 700, "fwhm_nm": 24.5, "approximate_match": false }
+      }
+    },
+    "compatible_satellites": ["Standard VNIR", "Extended VNIR"],
+    "approximate_match": false,
+    "citations": [
+      { "paper": "Remote estimation of chlorophyll content in higher plant leaves", "authors": "Gitelson A.A., Merzlyak M.N. (1997)", "doi": "10.1080/014311697217558", "link": null }
     ]
   },
   {
@@ -835,11 +882,29 @@
     "approximate_match": false,
     "citations": [
       { "paper": "Spectral indices for estimating photosynthetic pigment concentrations: A test using senescent tree leaves", "authors": "Blackburn G.A. (1998)", "doi": "10.1080/014311698215919", "link": null }
-    ],
-    "aliases": [
-      { "name": "Pigment Specific Normalized Difference for Chlorophyll a (PSNDa)", "citations": [
-        { "paper": "Spectral indices for estimating photosynthetic pigment concentrations: A test using senescent tree leaves", "authors": "Blackburn G.A. (1998)", "doi": "10.1080/014311698215919", "link": null }
-      ] }
+    ]
+  },
+  {
+    "name": "Pigment Specific Normalized Difference for Chlorophyll a (PSNDa)",
+    "description": "Normalized difference form of the chlorophyll a pigment index. Blackburn reports R2 = 0.93 against chlorophyll a on senescent leaves. Related to PSSRa by ND = (SR - 1) / (SR + 1), so it is not the same number.",
+    "categories": ["vegetation"],
+    "keywords": ["chlorophyll a", "pigments", "narrowband"],
+    "equation": "(R800 - R680) / (R800 + R680)",
+    "latex_equation": "\\frac{R_{800}-R_{680}}{R_{800}+R_{680}}",
+    "band_mappings": {
+      "Standard VNIR": {
+        "R800": { "band_index": 23, "cwl_nm": 799, "fwhm_nm": 32.0, "approximate_match": false },
+        "R680": { "band_index": 14, "cwl_nm": 679, "fwhm_nm": 27.2, "approximate_match": false }
+      },
+      "Extended VNIR": {
+        "R800": { "band_index": 27, "cwl_nm": 800, "fwhm_nm": 28.0, "approximate_match": false },
+        "R680": { "band_index": 18, "cwl_nm": 680, "fwhm_nm": 23.8, "approximate_match": false }
+      }
+    },
+    "compatible_satellites": ["Standard VNIR", "Extended VNIR"],
+    "approximate_match": false,
+    "citations": [
+      { "paper": "Spectral indices for estimating photosynthetic pigment concentrations: a test using senescent tree leaves", "authors": "Blackburn G.A. (1998)", "doi": "10.1080/014311698215919", "link": null }
     ]
   },
   {
@@ -863,11 +928,29 @@
     "approximate_match": false,
     "citations": [
       { "paper": "Spectral indices for estimating photosynthetic pigment concentrations: A test using senescent tree leaves", "authors": "Blackburn G.A. (1998)", "doi": "10.1080/014311698215919", "link": null }
-    ],
-    "aliases": [
-      { "name": "Pigment Specific Normalized Difference for Chlorophyll b (PSNDb)", "citations": [
-        { "paper": "Spectral indices for estimating photosynthetic pigment concentrations: A test using senescent tree leaves", "authors": "Blackburn G.A. (1998)", "doi": "10.1080/014311698215919", "link": null }
-      ] }
+    ]
+  },
+  {
+    "name": "Pigment Specific Normalized Difference for Chlorophyll b (PSNDb)",
+    "description": "Normalized difference form of the chlorophyll b pigment index. Blackburn reports R2 = 0.94 against chlorophyll b on senescent leaves. Related to PSSRb by ND = (SR - 1) / (SR + 1), so it is not the same number.",
+    "categories": ["vegetation"],
+    "keywords": ["chlorophyll b", "pigments", "narrowband"],
+    "equation": "(R800 - R635) / (R800 + R635)",
+    "latex_equation": "\\frac{R_{800}-R_{635}}{R_{800}+R_{635}}",
+    "band_mappings": {
+      "Standard VNIR": {
+        "R800": { "band_index": 23, "cwl_nm": 799, "fwhm_nm": 32.0, "approximate_match": false },
+        "R635": { "band_index": 10, "cwl_nm": 635, "fwhm_nm": 25.4, "approximate_match": false }
+      },
+      "Extended VNIR": {
+        "R800": { "band_index": 27, "cwl_nm": 800, "fwhm_nm": 28.0, "approximate_match": false },
+        "R635": { "band_index": 14, "cwl_nm": 635, "fwhm_nm": 22.2, "approximate_match": false }
+      }
+    },
+    "compatible_satellites": ["Standard VNIR", "Extended VNIR"],
+    "approximate_match": false,
+    "citations": [
+      { "paper": "Spectral indices for estimating photosynthetic pigment concentrations: a test using senescent tree leaves", "authors": "Blackburn G.A. (1998)", "doi": "10.1080/014311698215919", "link": null }
     ]
   },
   {
@@ -1097,21 +1180,83 @@
       { "paper": "Sentinel-2A MSI and Landsat 8 OLI Provide Data Continuity for Geological Remote Sensing", "authors": "van der Werff H., van der Meer F. (2016)", "doi": "10.3390/rs8110883", "link": null }
     ],
     "aliases": [
-      { "name": "Normalized Difference Turbidity Index (NDTI)", "citations": [
-        { "paper": "Classification of ponds from high-spatial resolution remote sensing: Application to Rift Valley Fever epidemics in Senegal", "authors": "Lacaux J.P. et al. (2007)", "doi": "10.1016/j.rse.2006.07.012", "link": null }
-      ] },
-      { "name": "Visible Green Index (VIgreen)", "citations": [
-        { "paper": "Novel algorithms for remote estimation of vegetation fraction", "authors": "Gitelson A.A. et al. (2002)", "doi": "10.1016/S0034-4257(01)00289-9", "link": null }
-      ] },
-      { "name": "Ferric Index (IFe)", "citations": [
-        { "paper": "Visible spectrometric indices of hematite (Hm) and goethite (Gt) content in lateritic soils: the application of a Thematic Mapper (TM) image for soil-mapping in Brasilia, Brazil", "authors": "Madeira J. et al. (1997)", "doi": "10.1080/014311697217369", "link": null }
-      ] },
-      { "name": "Coloration Index (CI)", "citations": [
-        { "paper": "Relationships between Satellite-Based Radiometric Indices Simulated Using Laboratory Reflectance Data and Typic Soil Color of an Arid Environment", "authors": "Mathieu R. et al. (1998)", "doi": "10.1016/S0034-4257(98)00030-3", "link": null }
-      ] },
       { "name": "Ferric Iron (Fe3+) ratio", "citations": [
         { "paper": "Sentinel-2A MSI and Landsat 8 OLI Provide Data Continuity for Geological Remote Sensing", "authors": "van der Werff H., van der Meer F. (2016)", "doi": "10.3390/rs8110883", "link": null }
       ] }
+    ]
+  },
+  {
+    "name": "Coloration Index (Mathieu et al. 1998)",
+    "description": "Soil colour indicator contrasting red against green, related to iron oxide content. Named CI in the source, but the library already uses that abbreviation for the Cyanobacteria Index, so the author is kept in the name. Same formula as NDTI, derived independently.",
+    "categories": ["soil", "geology"],
+    "keywords": ["soil colour", "iron oxide", "broadband"],
+    "equation": "(Red - Green) / (Red + Green)",
+    "latex_equation": "\\frac{\\mathrm{Red}-\\mathrm{Green}}{\\mathrm{Red}+\\mathrm{Green}}",
+    "band_mappings": {
+      "Standard VNIR": {
+        "Red": { "band_index": 12, "cwl_nm": 660, "fwhm_nm": 26.4, "approximate_match": false },
+        "Green": { "band_index": 5, "cwl_nm": 549, "fwhm_nm": 22.0, "approximate_match": false }
+      },
+      "Extended VNIR": {
+        "Red": { "band_index": 16, "cwl_nm": 660, "fwhm_nm": 23.1, "approximate_match": false },
+        "Green": { "band_index": 9, "cwl_nm": 550, "fwhm_nm": 19.3, "approximate_match": false }
+      }
+    },
+    "compatible_satellites": ["Standard VNIR", "Extended VNIR"],
+    "approximate_match": false,
+    "citations": [
+      { "paper": "Relationships between satellite-based radiometric indices simulated using laboratory reflectance data and typic soil color of an arid environment", "authors": "Mathieu R. et al. (1998)", "doi": "10.1016/S0034-4257(98)00030-3", "link": null }
+    ],
+    "aliases": [
+      { "name": "Ferric Index (IFe)", "citations": [
+        { "paper": "Visible spectrometric indices of hematite (Hm) and goethite (Gt) content in lateritic soils: the application of a Thematic Mapper (TM) image for soil-mapping in Brasilia, Brazil", "authors": "Madeira J. et al. (1997)", "doi": "10.1080/014311697217369", "link": null }
+      ] }
+    ]
+  },
+  {
+    "name": "Visible Green Index (VIgreen)",
+    "description": "Green against red normalized difference used to estimate green vegetation fraction without a near-infrared band. Sign reversed relative to NDTI and not the same as the RGRI ratio.",
+    "categories": ["vegetation"],
+    "keywords": ["greenness", "cover fraction", "broadband"],
+    "equation": "(Green - Red) / (Green + Red)",
+    "latex_equation": "\\frac{\\mathrm{Green}-\\mathrm{Red}}{\\mathrm{Green}+\\mathrm{Red}}",
+    "band_mappings": {
+      "Standard VNIR": {
+        "Green": { "band_index": 5, "cwl_nm": 549, "fwhm_nm": 22.0, "approximate_match": false },
+        "Red": { "band_index": 12, "cwl_nm": 660, "fwhm_nm": 26.4, "approximate_match": false }
+      },
+      "Extended VNIR": {
+        "Green": { "band_index": 9, "cwl_nm": 550, "fwhm_nm": 19.3, "approximate_match": false },
+        "Red": { "band_index": 16, "cwl_nm": 660, "fwhm_nm": 23.1, "approximate_match": false }
+      }
+    },
+    "compatible_satellites": ["Standard VNIR", "Extended VNIR"],
+    "approximate_match": false,
+    "citations": [
+      { "paper": "Novel algorithms for remote estimation of vegetation fraction", "authors": "Gitelson A.A. et al. (2002)", "doi": "10.1016/S0034-4257(01)00289-9", "link": null }
+    ]
+  },
+  {
+    "name": "Normalized Difference Turbidity Index (NDTI)",
+    "description": "Water turbidity indicator contrasting red against green. Shares its formula with the Coloration Index, which was derived independently for soil colour, and is a normalized difference rather than the RGRI ratio.",
+    "categories": ["water"],
+    "keywords": ["turbidity", "suspended matter", "surface water", "broadband"],
+    "equation": "(Red - Green) / (Red + Green)",
+    "latex_equation": "\\frac{\\mathrm{Red}-\\mathrm{Green}}{\\mathrm{Red}+\\mathrm{Green}}",
+    "band_mappings": {
+      "Standard VNIR": {
+        "Red": { "band_index": 12, "cwl_nm": 660, "fwhm_nm": 26.4, "approximate_match": false },
+        "Green": { "band_index": 5, "cwl_nm": 549, "fwhm_nm": 22.0, "approximate_match": false }
+      },
+      "Extended VNIR": {
+        "Red": { "band_index": 16, "cwl_nm": 660, "fwhm_nm": 23.1, "approximate_match": false },
+        "Green": { "band_index": 9, "cwl_nm": 550, "fwhm_nm": 19.3, "approximate_match": false }
+      }
+    },
+    "compatible_satellites": ["Standard VNIR", "Extended VNIR"],
+    "approximate_match": false,
+    "citations": [
+      { "paper": "Classification of ponds from high-spatial resolution remote sensing: Application to Rift Valley Fever epidemics in Senegal", "authors": "Lacaux J.P. et al. (2007)", "doi": "10.1016/j.rse.2006.07.012", "link": null }
     ]
   },
   {
@@ -1370,10 +1515,30 @@
     "aliases": [
       { "name": "Normalized Difference Water Index Green (NDWIGreen)", "citations": [
         { "paper": "The use of the Normalized Difference Water Index (NDWI) in the delineation of open water features", "authors": "McFeeters S.K. (1996)", "doi": "10.1080/01431169608948714", "link": null }
-      ] },
-      { "name": "Anthocyanin Content Index (ACI)", "citations": [
-        { "paper": "Nondestructive estimation of anthocyanin content in autumn sugar maple leaves", "authors": "Van den Berg A.K., Perkins T.D. (2005)", "doi": "10.21273/HORTSCI.40.3.685", "link": null }
       ] }
+    ]
+  },
+  {
+    "name": "Anthocyanin Content Index (ACI)",
+    "description": "Green over near-infrared ratio used to track anthocyanin accumulation in senescing leaves. A vegetation index, and a ratio rather than the NDWI normalized difference.",
+    "categories": ["vegetation"],
+    "keywords": ["anthocyanin", "pigments", "senescence", "broadband"],
+    "equation": "Green / NIR",
+    "latex_equation": "\\frac{\\mathrm{Green}}{\\mathrm{NIR}}",
+    "band_mappings": {
+      "Standard VNIR": {
+        "Green": { "band_index": 5, "cwl_nm": 549, "fwhm_nm": 22.0, "approximate_match": false },
+        "NIR": { "band_index": 23, "cwl_nm": 799, "fwhm_nm": 32.0, "approximate_match": false }
+      },
+      "Extended VNIR": {
+        "Green": { "band_index": 9, "cwl_nm": 550, "fwhm_nm": 19.3, "approximate_match": false },
+        "NIR": { "band_index": 27, "cwl_nm": 800, "fwhm_nm": 28.0, "approximate_match": false }
+      }
+    },
+    "compatible_satellites": ["Standard VNIR", "Extended VNIR"],
+    "approximate_match": false,
+    "citations": [
+      { "paper": "Nondestructive estimation of anthocyanin content in autumn sugar maple leaves", "authors": "Van den Berg A.K., Perkins T.D. (2005)", "doi": "10.21273/HORTSCI.40.3.685", "link": null }
     ]
   },
   {
@@ -1913,11 +2078,25 @@
     "approximate_match": false,
     "citations": [
       { "paper": "Sentinel-2A MSI and Landsat 8 OLI Provide Data Continuity for Geological Remote Sensing", "authors": "van der Werff H., van der Meer F. (2016)", "doi": "10.3390/rs8110883", "link": null }
-    ],
-    "aliases": [
-      { "name": "Saturation Index (SI)", "citations": [
-        { "paper": "Relationships between Satellite-Based Radiometric Indices Simulated Using Laboratory Reflectance Data and Typic Soil Color of an Arid Environment", "authors": "Mathieu R. et al. (1998)", "doi": "10.1016/S0034-4257(98)00030-3", "link": null }
-      ] }
+    ]
+  },
+  {
+    "name": "Saturation Index (Mathieu et al. 1998)",
+    "description": "Spectral slope across the visible, contrasting red against blue. A normalized difference rather than the IOR ratio. Author kept in the name because the library already uses SI1 to SI3 for salinity indices.",
+    "categories": ["soil", "geology"],
+    "keywords": ["soil colour", "spectral slope", "broadband"],
+    "equation": "(Red - Blue) / (Red + Blue)",
+    "latex_equation": "\\frac{\\mathrm{Red}-\\mathrm{Blue}}{\\mathrm{Red}+\\mathrm{Blue}}",
+    "band_mappings": {
+      "Extended VNIR": {
+        "Red": { "band_index": 16, "cwl_nm": 660, "fwhm_nm": 23.1, "approximate_match": false },
+        "Blue": { "band_index": 3, "cwl_nm": 480, "fwhm_nm": 16.8, "approximate_match": false }
+      }
+    },
+    "compatible_satellites": ["Extended VNIR"],
+    "approximate_match": false,
+    "citations": [
+      { "paper": "Relationships between satellite-based radiometric indices simulated using laboratory reflectance data and typic soil color of an arid environment", "authors": "Mathieu R. et al. (1998)", "doi": "10.1016/S0034-4257(98)00030-3", "link": null }
     ]
   },
   {

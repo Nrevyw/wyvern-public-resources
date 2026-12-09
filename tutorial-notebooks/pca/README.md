@@ -10,7 +10,7 @@ The notebook walks through four steps:
 2. **Fit PCA** to every usable pixel, with a fixed sign convention so the figures are reproducible.
 3. **Read the components**: explained variance, and the band weights that say what each component is
    contrasting.
-4. **Build colour composites** from the components and export them as a GeoTIFF.
+4. **Build colour composites** from the components.
 
 To follow along with the write up, visit the knowledge centre:
 https://knowledge.wyvern.space/docs/tutorials/python/pca

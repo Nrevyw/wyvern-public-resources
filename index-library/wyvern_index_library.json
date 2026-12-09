@@ -24,7 +24,7 @@
   },
   {
     "name": "Normalized Difference Salinity Index (NDSI, Khan et al. 2005)",
-    "description": "Soil salinity indicator contrasting red against near-infrared. Numerically the negation of NDVI, so the two entries are deliberately separate rather than duplicates. Not the same index as the shortwave infrared NDSI, which Dragonette cannot measure.",
+    "description": "Soil salinity indicator contrasting red against near-infrared.",
     "categories": ["soil", "geology"],
     "keywords": ["salinity", "salt-affected soil", "broadband"],
     "equation": "(Red - NIR) / (Red + NIR)",
@@ -47,7 +47,7 @@
   },
   {
     "name": "Plastic Index (PI)",
-    "description": "Fraction of near-infrared in the combined near-infrared and red signal, used to flag floating plastic litter on water. Shares its ordering with NDVI but not its values: NDVI = 2 * PI - 1, so PI runs 0 to 1 where NDVI runs -1 to 1.",
+    "description": "Fraction of near-infrared in the combined near-infrared and red signal, used to flag floating plastic litter on water.",
     "categories": ["water"],
     "keywords": ["plastic", "marine litter", "floating debris", "broadband"],
     "equation": "NIR / (NIR + Red)",
@@ -371,7 +371,7 @@
   },
   {
     "name": "Normalized Difference Vegetation Index Red Edge 1 Narrow (NDVIre1n)",
-    "description": "NDRE computed with the narrow near-infrared band at 865 nm instead of the broad one. Proposed by Fernandez-Manso et al. for burn severity. Kept separate from NDRE because the narrow band is outside Standard VNIR.",
+    "description": "Red edge normalized difference using the narrow near-infrared band at 865 nm, used to assess burn severity.",
     "categories": ["vegetation", "fire"],
     "keywords": ["red edge", "chlorophyll", "burn severity"],
     "equation": "(R865 - RE1) / (R865 + RE1)",
@@ -390,7 +390,7 @@
   },
   {
     "name": "Modified Simple Ratio Red Edge (MSRre)",
-    "description": "Chen's modified simple ratio applied to the red edge. The square root in the denominator makes it a different function from NDRE, not a rescaling of it, so the two are separate entries.",
+    "description": "Modified simple ratio applied to the red edge.",
     "categories": ["vegetation"],
     "keywords": ["red edge", "chlorophyll", "burn severity", "simple ratio"],
     "equation": "((NIR / RE1) - 1) / sqrt((NIR / RE1) + 1)",
@@ -414,7 +414,7 @@
   },
   {
     "name": "Modified Simple Ratio Red Edge Narrow (MSRren)",
-    "description": "MSRre using the narrow near-infrared band at 865 nm in place of the broad one. Proposed by Fernandez-Manso et al., where it gave the highest Cox and Snell pseudo-R2 of any index tested for burn severity.",
+    "description": "Red edge modified simple ratio using the narrow near-infrared band at 865 nm, used to assess burn severity.",
     "categories": ["vegetation", "fire"],
     "keywords": ["red edge", "chlorophyll", "burn severity", "simple ratio"],
     "equation": "((R865 / RE1) - 1) / sqrt((R865 / RE1) + 1)",
@@ -553,7 +553,7 @@
   },
   {
     "name": "Gitelson and Merzlyak Red Edge Simple Ratio (SR750/700)",
-    "description": "Red edge simple ratio for chlorophyll content. A ratio rather than a normalized difference, so it is related to ND705 by ND = (SR - 1) / (SR + 1) and takes different values.",
+    "description": "Red edge simple ratio for estimating leaf chlorophyll content.",
     "categories": ["vegetation"],
     "keywords": ["chlorophyll", "red edge", "simple ratio", "narrowband"],
     "equation": "R750 / R700",
@@ -948,7 +948,7 @@
   },
   {
     "name": "Pigment Specific Normalized Difference for Chlorophyll a (PSNDa)",
-    "description": "Normalized difference form of the chlorophyll a pigment index. Blackburn reports R2 = 0.93 against chlorophyll a on senescent leaves. Related to PSSRa by ND = (SR - 1) / (SR + 1), so it is not the same number.",
+    "description": "Normalized difference pigment index for estimating chlorophyll a.",
     "categories": ["vegetation"],
     "keywords": ["chlorophyll a", "pigments", "narrowband"],
     "equation": "(R800 - R680) / (R800 + R680)",
@@ -994,7 +994,7 @@
   },
   {
     "name": "Pigment Specific Normalized Difference for Chlorophyll b (PSNDb)",
-    "description": "Normalized difference form of the chlorophyll b pigment index. Blackburn reports R2 = 0.94 against chlorophyll b on senescent leaves. Related to PSSRb by ND = (SR - 1) / (SR + 1), so it is not the same number.",
+    "description": "Normalized difference pigment index for estimating chlorophyll b.",
     "categories": ["vegetation"],
     "keywords": ["chlorophyll b", "pigments", "narrowband"],
     "equation": "(R800 - R635) / (R800 + R635)",
@@ -1249,7 +1249,7 @@
   },
   {
     "name": "Coloration Index (Mathieu et al. 1998)",
-    "description": "Soil colour indicator contrasting red against green, related to iron oxide content. Named CI in the source, but the library already uses that abbreviation for the Cyanobacteria Index, so the author is kept in the name. Same formula as NDTI, derived independently.",
+    "description": "Soil colour indicator contrasting red against green, related to iron oxide content.",
     "categories": ["soil", "geology"],
     "keywords": ["soil colour", "iron oxide", "broadband"],
     "equation": "(Red - Green) / (Red + Green)",
@@ -1277,7 +1277,7 @@
   },
   {
     "name": "Visible Green Index (VIgreen)",
-    "description": "Green against red normalized difference used to estimate green vegetation fraction without a near-infrared band. Sign reversed relative to NDTI and not the same as the RGRI ratio.",
+    "description": "Green against red normalized difference used to estimate green vegetation fraction without a near-infrared band.",
     "categories": ["vegetation"],
     "keywords": ["greenness", "cover fraction", "broadband"],
     "equation": "(Green - Red) / (Green + Red)",
@@ -1300,7 +1300,7 @@
   },
   {
     "name": "Normalized Difference Turbidity Index (NDTI)",
-    "description": "Water turbidity indicator contrasting red against green. Shares its formula with the Coloration Index, which was derived independently for soil colour, and is a normalized difference rather than the RGRI ratio.",
+    "description": "Water turbidity indicator contrasting red against green.",
     "categories": ["water"],
     "keywords": ["turbidity", "suspended matter", "surface water", "broadband"],
     "equation": "(Red - Green) / (Red + Green)",
@@ -1582,7 +1582,7 @@
   },
   {
     "name": "Anthocyanin Content Index (ACI)",
-    "description": "Green over near-infrared ratio used to track anthocyanin accumulation in senescing leaves. A vegetation index, and a ratio rather than the NDWI normalized difference.",
+    "description": "Green over near-infrared ratio used to track anthocyanin accumulation in senescing leaves.",
     "categories": ["vegetation"],
     "keywords": ["anthocyanin", "pigments", "senescence", "broadband"],
     "equation": "Green / NIR",
@@ -2144,7 +2144,7 @@
   },
   {
     "name": "Saturation Index (Mathieu et al. 1998)",
-    "description": "Spectral slope across the visible, contrasting red against blue. A normalized difference rather than the IOR ratio. Author kept in the name because the library already uses SI1 to SI3 for salinity indices.",
+    "description": "Soil colour indicator measuring the spectral slope across the visible, contrasting red against blue.",
     "categories": ["soil", "geology"],
     "keywords": ["soil colour", "spectral slope", "broadband"],
     "equation": "(Red - Blue) / (Red + Blue)",

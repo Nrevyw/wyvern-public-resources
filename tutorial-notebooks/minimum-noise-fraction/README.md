@@ -1,19 +1,19 @@
-# Unsupervised Classification with MNF and k-means
+# Minimum Noise Fraction with Python
 
-Group the pixels of a Wyvern scene by spectral similarity with no labels, no reference spectra and
-no training data, using Lake Maracaibo and its algae blooms as the example.
+Separate the real signal in a Wyvern hyperspectral scene from sensor noise with the Minimum Noise
+Fraction (MNF) transform, using Lake Maracaibo and its algae blooms as the example.
 
 The notebook walks through:
 
-1. **Why PCA is not enough**: it ranks components by variance, which brightness and noise both
+1. **What PCA ranks first**: it ranks components by variance, which brightness and noise both
    inflate.
-2. **MNF**: estimate the sensor noise from neighbouring pixels, whiten the data by it, and rank the
-   components by signal against noise instead, using Spectral Python (SPy).
-3. **k-means**: group the pixels using only the components that carry signal.
-4. **Naming the groups** by reading their mean spectra, and choosing k.
+2. **Estimating the noise** in each band from neighbouring pixels.
+3. **MNF**: whiten the data by the noise and rank the components by signal against noise instead,
+   using Spectral Python (SPy).
+4. **Comparing with PCA**: see where each method puts the faint algae signal.
 
 To follow along with the write up, visit the knowledge centre:
-https://knowledge.wyvern.space/docs/tutorials/python/mnf_kmeans_classification
+https://knowledge.wyvern.space/docs/tutorials/python/minimum_noise_fraction
 
 ## Running the notebook
 
@@ -35,8 +35,8 @@ A Wyvern Dragonette L2A surface reflectance scene from the
 downloads the whole scene. Set `WINDOW = None` to work on the full image instead.
 
 **Scene:** Dragonette-003 over Lake Maracaibo, Venezuela, 4 January 2026. The crop catches the edge
-of the city next to water carrying a large algae bloom, which gives the clustering several clearly
-different surfaces to find.
+of the city next to water carrying a large algae bloom, which gives a wide range of signal in one
+scene.
 
 Questions or ideas? Join the
 [GitHub Discussions](https://github.com/Nrevyw/wyvern-public-resources/discussions).

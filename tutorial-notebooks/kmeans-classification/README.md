@@ -5,10 +5,10 @@ no training data, using Lake Maracaibo and its algae blooms as the example.
 
 The notebook walks through:
 
-1. **PCA**: reduce the 31 bands to a few principal components.
-2. **k-means**: group the pixels using those components.
-3. **Naming the groups** by reading their mean spectra, and checking them against ESA WorldCover.
-4. **Choosing k** with the elbow method and by comparing the groups at each k.
+1. **Choosing k** with the elbow method.
+2. **k-means**: group the pixels using all 31 bands.
+3. **Naming the groups** by reading their mean spectra.
+4. **Comparing values of k**, and grouping the pixels again with a better one.
 
 To follow along with the write up, visit the knowledge centre:
 https://knowledge.wyvern.space/docs/tutorials/python/kmeans_classification
@@ -35,9 +35,6 @@ downloads the whole scene. Set `WINDOW = None` to work on the full image instead
 **Scene:** Dragonette-003 over Lake Maracaibo, Venezuela, 4 January 2026. The crop catches the edge
 of the city next to water carrying a large algae bloom, which gives the clustering several clearly
 different surfaces to find.
-
-The land cover check reads a window of the
-[ESA WorldCover 2021](https://esa-worldcover.org/) tile that covers Maracaibo, also over the network.
 
 Questions or ideas? Join the
 [GitHub Discussions](https://github.com/Nrevyw/wyvern-public-resources/discussions).

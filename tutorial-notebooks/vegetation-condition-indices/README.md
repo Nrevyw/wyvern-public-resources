@@ -36,9 +36,9 @@ executing anything. To regenerate them, run it top to bottom. It downloads what 
 ## Data
 
 A Wyvern Dragonette L2A surface reflectance scene from the
-[Wyvern Open Data Program](https://opendata.wyvern.space/#/?.language=en). The notebook reads a
-1024 by 1024 window straight out of the Cloud Optimized GeoTIFF over the network, so it never
-downloads the whole scene.
+[Wyvern Open Data Program](https://opendata.wyvern.space/#/?.language=en). The notebook downloads
+the whole scene once, a few gigabytes, into a folder named after it and skips the download on later
+runs. It then reads a 1024 by 1024 window from the saved copy.
 
 The scene is Dragonette-001 over eastern Germany, 29 July 2024. Late July is cereal harvest time there, so
 the window holds green, ripening and harvested fields side by side.

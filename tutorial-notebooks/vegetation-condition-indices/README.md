@@ -1,7 +1,7 @@
 # Plant Health Condition with Python
 
-In this notebook we calculate NDVI, CIrededge and PSRI for a Dragonette image of farmland in eastern
-Germany, then read them together to tell green, ripening and harvested fields apart. You can follow it
+In this notebook we calculate NDVI, CIrededge and PSRI for a Dragonette image of farmland in California's
+Sacramento Valley, then read them together to tell green, ripening and fully senesced fields apart. You can follow it
 on its own, but it builds on the
 [index calculation tutorial](https://knowledge.wyvern.space/docs/tutorials/python/index_calculation)
 and the [plant health indices](https://knowledge.wyvern.space/docs/documentation/use_cases/plant_health_indices)
@@ -40,8 +40,8 @@ A Wyvern Dragonette L2A surface reflectance scene from the
 the whole scene once, a few gigabytes, into a folder named after it and skips the download on later
 runs. It then reads a 1024 by 1024 window from the saved copy.
 
-The scene is Dragonette-001 over eastern Germany, 29 July 2024. Late July is cereal harvest time there, so
-the window holds green, ripening and harvested fields side by side.
+The scene is Dragonette-003 over the Sacramento Valley, California, 16 August 2025. It is late summer there,
+so the window holds green, ripening and fully senesced fields side by side.
 
 Questions or ideas? Join the
 [GitHub Discussions](https://github.com/Nrevyw/wyvern-public-resources/discussions).
